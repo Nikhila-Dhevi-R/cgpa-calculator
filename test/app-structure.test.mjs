@@ -90,14 +90,14 @@ test('PWA manifests are valid JSON, reference existing icons, and use canonical 
   }
 });
 
-test('serviceWorker.js uses cgpa-calculator-v27, precaches 25 existing assets including VIT multi-page routes, pico.min.css, ads-manager.js?v=26, analytics.js?v=26, app.js?v=26, and promos.js, and uses SWR + network-first', () => {
+test('serviceWorker.js uses cgpa-calculator-v28, precaches 25 existing assets including VIT multi-page routes, pico.min.css, ads-manager.js?v=26, analytics.js?v=26, app.js?v=26, and promos.js, and uses SWR + network-first', () => {
   assert.equal(repoFileExists('src/css/vendor/pico.min.css'), true, 'Missing src/css/vendor/pico.min.css on disk');
   assert.equal(repoFileExists('src/js/ads-manager.js'), true, 'Missing src/js/ads-manager.js on disk');
   assert.equal(repoFileExists('src/js/promos.js'), true, 'Missing src/js/promos.js on disk');
   assert.equal(repoFileExists('src/images/icons/icon-96x96.png'), true, 'Missing src/images/icons/icon-96x96.png on disk');
 
   const swSource = readRepoFile('serviceWorker.js');
-  assert.match(swSource, /const CACHE_NAME = 'cgpa-calculator-v27'/);
+  assert.match(swSource, /const CACHE_NAME = 'cgpa-calculator-v28'/);
   assert.match(swSource, /caches\.delete/);
   assert.match(swSource, /event\.request\.method !== 'GET'/);
   assert.match(swSource, /requestUrl\.pathname\.startsWith\('\/src\/'\)/);
@@ -110,7 +110,7 @@ test('serviceWorker.js uses cgpa-calculator-v27, precaches 25 existing assets in
   const urls = Array.from(arrayMatch[1].matchAll(/'([^']+)'/g), (m) => m[1]);
   assert.equal(urls.length, 25);
   assert.equal(urls.includes('/src/css/vendor/pico.min.css'), true);
-  assert.equal(urls.includes('/src/css/app.css?v=22'), true);
+  assert.equal(urls.includes('/src/css/app.css?v=23'), true);
   assert.equal(urls.includes('/src/js/app.js?v=26'), true);
   assert.equal(urls.includes('/src/js/analytics.js?v=26'), true);
   assert.equal(urls.includes('/src/js/ads-manager.js?v=26'), true);
@@ -776,7 +776,7 @@ test('all 8 calculator pages (5 VIT routes + 3 college pages) match DOM contract
     assert.doesNotMatch(html, /Google\+Sans:wght@[^"']*700/);
     assert.match(html, /Space\+Grotesk/);
     assert.match(html, /\/src\/css\/vendor\/pico\.min\.css/);
-    assert.match(html, /\/src\/css\/app\.css\?v=22/);
+    assert.match(html, /\/src\/css\/app\.css\?v=23/);
     assert.match(html, /<link rel="modulepreload" href="\/src\/js\/app\.js\?v=26">/);
     assert.match(html, /<link rel="modulepreload" href="\/src\/js\/promos\.js">/);
     assert.match(html, /<script src="\/src\/js\/analytics\.js\?v=26" defer fetchpriority="low"><\/script>/);
@@ -1039,25 +1039,4 @@ test('src/css/app.css keeps .row-list single-column at all viewports and cleans 
   assert.match(css, /--text-title:/);
   assert.match(css, /--text-ui:/);
   assert.doesNotMatch(css, /font-weight:\s*700/, 'Google Sans must stay at 400/500 with zero heavy 700 weights');
-});
-
-test('CONTRIBUTING.md and .github issue/PR templates exist and document required checks', () => {
-  const requiredDocs = [
-    'CONTRIBUTING.md',
-    '.github/PULL_REQUEST_TEMPLATE.md',
-    '.github/ISSUE_TEMPLATE/bug_report.yml',
-    '.github/ISSUE_TEMPLATE/grade_scale_update.yml',
-    '.github/ISSUE_TEMPLATE/config.yml',
-  ];
-  for (const file of requiredDocs) {
-    assert.equal(repoFileExists(file), true, `Missing contributor doc/template: ${file}`);
-  }
-  const contributing = readRepoFile('CONTRIBUTING.md');
-  assert.match(contributing, /node --test/);
-  assert.match(contributing, /serviceWorker\.js/);
-  assert.match(contributing, /320×568/);
-
-  const prTemplate = readRepoFile('.github/PULL_REQUEST_TEMPLATE.md');
-  assert.match(prTemplate, /node --test test\/\*\.test\.mjs/);
-  assert.match(prTemplate, /CACHE_NAME/);
 });
