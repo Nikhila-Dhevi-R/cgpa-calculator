@@ -1,0 +1,31 @@
+name: Grade Scale Update / Feature Request
+description: Report an updated university regulation, grade scale, credit option, or suggest an improvement
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: university
+    attributes:
+      label: University
+      options:
+        - VIT
+        - Anna University
+        - KTU
+        - SRMIST
+        - New University / General Feature
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Details
+      description: Describe the updated grade points, credit weights, formula, or feature improvement.
+    validations:
+      required: true
+
+  - type: input
+    id: reference
+    attributes:
+      label: Official Regulation / Source Link (Required for Grade or Formula Changes)
+      placeholder: "Link to official university curriculum / academic regulations PDF or webpage"
